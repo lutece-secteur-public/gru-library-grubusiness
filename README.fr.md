@@ -21,11 +21,11 @@ La bibliothèque expose également une interface générique `IIndexingService` 
 
 ## Configuration
 
-Cette bibliothèque ne fournit que des interfaces ; toutes les implémentations concrètes sont apportées par les plugins consommateurs (par exemple plugin-notificationstore, plugin-identitystore, etc.).Les beans suivants doivent être injectés par configuration Spring dans le plugin consommateur :
+Cette bibliothèque ne fournit que des interfaces ; toutes les implémentations concrètes sont apportées par les plugins consommateurs (par exemple plugin-notificationstore, plugin-identitystore, etc.).Les beans suivants doivent être fournis comme beans CDI par le plugin consommateur :
 
- **Beans à injecter via Spring (ICustomerDAO) :** Une implémentation de `fr.paris.lutece.plugins.grubusiness.business.customer.ICustomerDAO` doit être déclarée en tant que bean Spring et injectée dans `CustomerService` . Ce DAO assure le chargement des usagers par filtre, par nom ou par identifiant. Une implémentation de simulation ( `MockCustomerDAO` ) est disponible pour les tests.
+ **Beans à fournir comme beans CDI (ICustomerDAO) :** Une implémentation de `fr.paris.lutece.plugins.grubusiness.business.customer.ICustomerDAO` doit être déclarée en tant que bean CDI et injectée dans `CustomerService` . Ce DAO assure le chargement des usagers par filtre, par nom ou par identifiant. Une implémentation de simulation ( `MockCustomerDAO` ) est disponible pour les tests.
 
- **Beans à injecter via Spring (IDemandServiceProvider) :** Une implémentation de `fr.paris.lutece.plugins.grubusiness.business.demand.IDemandServiceProvider` doit être fournie. Ce fournisseur agrège quatre interfaces DAO qui doivent également être injectées :
+ **Beans à fournir comme beans CDI (IDemandServiceProvider) :** Une implémentation de `fr.paris.lutece.plugins.grubusiness.business.demand.IDemandServiceProvider` doit être fournie. Ce fournisseur agrège quatre interfaces DAO qui doivent également être injectées :
 
 — `fr.paris.lutece.plugins.grubusiness.business.demand.IDemandDAO` : persistance des demandes (CRUD, filtrage, réaffectation).
 
@@ -35,7 +35,7 @@ Cette bibliothèque ne fournit que des interfaces ; toutes les implémentations 
 
 — `fr.paris.lutece.plugins.grubusiness.business.demand.ITemporaryStatusDAO` : persistance des statuts temporaires et de leur correspondance avec l'énumération de statuts génériques.
 
- **Beans à injecter via Spring (DAOs de notification) :** 
+ **Beans à fournir comme beans CDI (DAOs de notification) :** 
 
 — `fr.paris.lutece.plugins.grubusiness.business.notification.INotificationDAO` : persistance des notifications avec prise en charge du filtrage, de la réaffectation et des contrôles d'existence.
 
@@ -43,13 +43,13 @@ Cette bibliothèque ne fournit que des interfaces ; toutes les implémentations 
 
  **Beans optionnels :** 
 
-— `fr.paris.lutece.plugins.grubusiness.service.encryption.ICustomerEncryptionService` : si le chiffrement des données usager est requis, une implémentation de cette interface doit être déclarée comme bean Spring.Elle fournit des méthodes `encrypt` et `decrypt` opérant sur un `Customer` dans le contexte d'une demande ou d'un code arbitraire.
+— `fr.paris.lutece.plugins.grubusiness.service.encryption.ICustomerEncryptionService` : si le chiffrement des données usager est requis, une implémentation de cette interface doit être déclarée comme bean CDI.Elle fournit des méthodes `encrypt` et `decrypt` opérant sur un `Customer` dans le contexte d'une demande ou d'un code arbitraire.
 
 — `fr.paris.lutece.plugins.grubusiness.service.notification.INotifierServiceProvider` : les implémentations de cette interface gèrent l'envoi effectif des notifications vers les systèmes externes. Plusieurs fournisseurs de notification peuvent être enregistrés, chacun déclarant les types de notificationsqu'il prend en charge via `getNotificationTypes()` .
 
-— `fr.paris.lutece.plugins.grubusiness.business.indexing.IIndexingService` : si l'indexation des demandes ou des notifications est nécessaire, une implémentation de cette interface générique doit être fournie et câblée via Spring.
+— `fr.paris.lutece.plugins.grubusiness.business.indexing.IIndexingService` : si l'indexation des demandes ou des notifications est nécessaire, une implémentation de cette interface générique doit être fournie et fournie comme bean CDI.
 
-— Des beans implémentant `IDemandListener` et/ou `INotificationListener` peuvent être enregistrés via Spring pour réagir aux événements du cycle de vie des demandes et des notifications.
+— Des beans implémentant `IDemandListener` et/ou `INotificationListener` peuvent être déclarés comme beans CDI pour réagir aux événements du cycle de vie des demandes et des notifications.
 
 ## Usage
 
@@ -133,7 +133,7 @@ Les classes du package `fr.paris.lutece.plugins.grubusiness.business.web.rs` fou
 
  **Interfaces d'écouteurs** 
 
-Les plugins souhaitant réagir aux événements du cycle de vie des demandes ou des notifications doivent implémenter les interfaces suivantes et les enregistrer comme beans Spring :
+Les plugins souhaitant réagir aux événements du cycle de vie des demandes ou des notifications doivent implémenter les interfaces suivantes et les enregistrer comme beans CDI :
 
 — `IDemandListener` : `onCreateDemand(Demand)` , `onUpdateDemand(Demand)` , `onDeleteDemand(String, String)` .
 

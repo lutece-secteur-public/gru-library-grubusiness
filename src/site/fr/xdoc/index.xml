@@ -56,16 +56,16 @@
                 <p>
                     Cette bibliothèque ne fournit que des interfaces ; toutes les implémentations concrètes sont apportées par les plugins consommateurs
                     (par exemple plugin-notificationstore, plugin-identitystore, etc.).
-                    Les beans suivants doivent être injectés par configuration Spring dans le plugin consommateur :
+                    Les beans suivants doivent être fournis comme beans CDI par le plugin consommateur :
                 </p>
                 <p>
-                    <strong>Beans à injecter via Spring (ICustomerDAO) :</strong>
-                    Une implémentation de <code>fr.paris.lutece.plugins.grubusiness.business.customer.ICustomerDAO</code> doit être déclarée en tant que bean Spring
+                    <strong>Beans à fournir comme beans CDI (ICustomerDAO) :</strong>
+                    Une implémentation de <code>fr.paris.lutece.plugins.grubusiness.business.customer.ICustomerDAO</code> doit être déclarée en tant que bean CDI
                     et injectée dans <code>CustomerService</code>. Ce DAO assure le chargement des usagers par filtre, par nom ou par identifiant.
                     Une implémentation de simulation (<code>MockCustomerDAO</code>) est disponible pour les tests.
                 </p>
                 <p>
-                    <strong>Beans à injecter via Spring (IDemandServiceProvider) :</strong>
+                    <strong>Beans à fournir comme beans CDI (IDemandServiceProvider) :</strong>
                     Une implémentation de <code>fr.paris.lutece.plugins.grubusiness.business.demand.IDemandServiceProvider</code> doit être fournie.
                     Ce fournisseur agrège quatre interfaces DAO qui doivent également être injectées :
                 </p>
@@ -82,7 +82,7 @@
                     — <code>fr.paris.lutece.plugins.grubusiness.business.demand.ITemporaryStatusDAO</code> : persistance des statuts temporaires et de leur correspondance avec l'énumération de statuts génériques.
                 </p>
                 <p>
-                    <strong>Beans à injecter via Spring (DAOs de notification) :</strong>
+                    <strong>Beans à fournir comme beans CDI (DAOs de notification) :</strong>
                 </p>
                 <p>
                     — <code>fr.paris.lutece.plugins.grubusiness.business.notification.INotificationDAO</code> : persistance des notifications avec prise en charge du filtrage, de la réaffectation et des contrôles d'existence.
@@ -95,7 +95,7 @@
                 </p>
                 <p>
                     — <code>fr.paris.lutece.plugins.grubusiness.service.encryption.ICustomerEncryptionService</code> : si le chiffrement des données usager est requis,
-                    une implémentation de cette interface doit être déclarée comme bean Spring.
+                    une implémentation de cette interface doit être déclarée comme bean CDI.
                     Elle fournit des méthodes <code>encrypt</code> et <code>decrypt</code> opérant sur un <code>Customer</code> dans le contexte d'une demande ou d'un code arbitraire.
                 </p>
                 <p>
@@ -105,10 +105,10 @@
                 </p>
                 <p>
                     — <code>fr.paris.lutece.plugins.grubusiness.business.indexing.IIndexingService</code> : si l'indexation des demandes ou des notifications est nécessaire,
-                    une implémentation de cette interface générique doit être fournie et câblée via Spring.
+                    une implémentation de cette interface générique doit être fournie et fournie comme bean CDI.
                 </p>
                 <p>
-                    — Des beans implémentant <code>IDemandListener</code> et/ou <code>INotificationListener</code> peuvent être enregistrés via Spring
+                    — Des beans implémentant <code>IDemandListener</code> et/ou <code>INotificationListener</code> peuvent être déclarés comme beans CDI
                     pour réagir aux événements du cycle de vie des demandes et des notifications.
                 </p>
             </subsection>
@@ -244,7 +244,7 @@
                     <strong>Interfaces d'écouteurs</strong>
                 </p>
                 <p>
-                    Les plugins souhaitant réagir aux événements du cycle de vie des demandes ou des notifications doivent implémenter les interfaces suivantes et les enregistrer comme beans Spring :
+                    Les plugins souhaitant réagir aux événements du cycle de vie des demandes ou des notifications doivent implémenter les interfaces suivantes et les enregistrer comme beans CDI :
                 </p>
                 <p>
                     — <code>IDemandListener</code> : <code>onCreateDemand(Demand)</code>, <code>onUpdateDemand(Demand)</code>, <code>onDeleteDemand(String, String)</code>.
