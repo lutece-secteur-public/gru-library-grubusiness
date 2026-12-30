@@ -1,61 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-
-	<parent>
-		<artifactId>lutece-global-pom</artifactId>
-		<groupId>fr.paris.lutece.tools</groupId>
-		<version>8.1.0</version>
-	</parent>
-
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>fr.paris.lutece.plugins</groupId>
-	<artifactId>library-grubusiness</artifactId>
-	<packaging>jar</packaging>
-	<version>2.0.1-beta-01</version>
-	<name>Lutece gru business library</name>
-	<description>Provides a Model to be used in GRU plugins</description>
-
-	<repositories>
-		<repository>
-			<id>lutece</id>
-			<name>luteceRepository</name>
-			<url>https://dev.lutece.paris.fr/maven_repository</url>
-			<layout>default</layout>
-		</repository>
-		<repository>
-            <id>luteceSnapshot</id>
-            <name>luteceSnapshot</name>
-            <url>https://dev.lutece.paris.fr/snapshot_repository</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
+    <parent>
+        <artifactId>lutece-global-pom</artifactId>
+        <groupId>fr.paris.lutece.tools</groupId>
+        <version>8.1.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>fr.paris.lutece.plugins</groupId>
+    <artifactId>library-grubusiness</artifactId>
+    <packaging>jar</packaging>
+    <name>Lutece gru business library</name>
+    <version>2.0.1</version>
+    <description>Provides a Model to be used in GRU plugins</description>
+    <scm>
+        <connection>scm:git:https://github.com/lutece-secteur-public/gru-library-grubusiness.git</connection>
+        <developerConnection>scm:git:https://github.com/lutece-secteur-public/gru-library-grubusiness.git</developerConnection>
+        <tag>HEAD</tag>
+        <url>https://github.com/lutece-secteur-public/gru-library-grubusiness.git</url>
+    </scm>
+    <repositories>
+        <repository>
+            <id>lutece</id>
+            <name>luteceRepository</name>
+            <url>https://dev.lutece.paris.fr/maven_repository</url>
+            <layout>default</layout>
+        </repository>
+        <repository>
             <releases>
                 <enabled>false</enabled>
             </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+            <id>luteceSnapshot</id>
+            <name>luteceSnapshot</name>
+            <url>https://dev.lutece.paris.fr/snapshot_repository</url>
         </repository>
-	</repositories>
-
-	<dependencies>
+    </repositories>
+    <dependencies>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
         <dependency>
-		    <groupId>fr.paris.lutece.plugins</groupId>
-		    <artifactId>library-lutece-unit-testing</artifactId>
-		    <type>jar</type>
-		    <scope>test</scope>
-		</dependency>
-	</dependencies>
-	
-	<properties>
+            <groupId>fr.paris.lutece.plugins</groupId>
+            <artifactId>library-lutece-unit-testing</artifactId>
+            <type>jar</type>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <properties>
         <componentName>Lutece gru business library</componentName>
     </properties>
-            
-    <scm>
-        <connection>scm:git:https://github.com/lutece-secteur-public/gru-library-grubusiness.git</connection>
-        <developerConnection>scm:git:https://github.com/lutece-secteur-public/gru-library-grubusiness.git</developerConnection>
-        <url>https://github.com/lutece-secteur-public/gru-library-grubusiness.git</url>
-        <tag>HEAD</tag>
-    </scm>
-	
 </project>
